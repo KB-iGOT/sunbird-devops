@@ -8,7 +8,7 @@
   tasks:
     - name: taking cassandra snapshots
       shell: |
-        nodetool clearsnapshot
+        nodetool listsnapshots | awk '$1 ~ /^cassandra-backup-/ {print $1}' | sort -u | xargs -r -n1 nodetool clearsnapshot -t
         nodetool snapshot -t "cassandra-backup-{{ lookup('pipe', 'date +%Y%m%d') }}-{{ ansible_hostname }}-new"
 
 # Once snaphot is done,
