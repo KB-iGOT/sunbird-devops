@@ -181,6 +181,7 @@ knowledge_centre_prefix: /knowledge/centre
 external_training_prefix: /externaltraining
 storage_prefix: /storage
 peersurvey_prefix: /peersurvey
+rts_service_prefix: /rts
 peer_validation_prefix: /peervalidation
 badge_generate_prefix: /badge
 support_portal_prefix: /supportportal
@@ -271,6 +272,7 @@ ai_itsm_aurora_service_url: "http://aurora-igot-ticketing-service:4020"
 cb_ext_scorm_validation_service_url : "http://cb-ext-scorm-validation:7001"
 cb_ext_form_service_url: "http://cb-ext-form-service:8099"
 cb_ext_survey_service_url: "http://cb-ext-survey-service:8099"
+cb_ext_rts_service_url: "http://cb-ext-rts-service:8080"
 cb_org_hierarchy_service_url: "http://cb-org-hierarchy-service:8888"
 
 premium_consumer_rate_limits:
@@ -28349,4 +28351,22 @@ kong_apis:
         config.hour: "{{ medium_rate_limit_per_hour }}"
         config.limit_by: credential
       - name: request-size-limiting
-        config.allowed_payload_size: "{{ small_request_size_limit }}"        
+        config.allowed_payload_size: "{{ small_request_size_limit }}"
+
+  - name: rtsCreateQuestionGroup
+    uris: "{{ rts_service_prefix }}/v1/question-group"
+    upstream_url: "{{ cb_ext_rts_service_url }}/rts/v1/question-group"
+    strip_uri: true
+    plugins:
+      - name: jwt
+      - name: cors
+      - "{{ statsd_pulgin }}"
+      - name: acl
+        config.whitelist:
+          - 'contentCreate'
+      - name: rate-limiting
+        config.policy: local
+        config.hour: "{{ medium_rate_limit_per_hour }}"
+        config.limit_by: credential
+      - name: request-size-limiting
+        config.allowed_payload_size: "{{ small_request_size_limit }}"
