@@ -101,5 +101,9 @@ notification.service.base.url=http://notification-service:9000
 notification.service.send.api.url=/v2/notification/send
 enrollment.error.provider.group.licence.exhausted=Licences for this course are exhausted.
 enrollment.error.provider.access.denied=This course isn't available to you
-spring.kafka.provider.licence.alert.topic.name=dev.provider.licence.alert
+spring.kafka.provider.licence.alert.topic.name={{env}}.provider.licence.alert
 spring.kafka.provider.licence.alert.consumer.group.id=provider-licence-alert
+
+lti.course.progress.report.topic.name={{env}}.lti.course.progress.report
+lti.course.progress.report.consumer.group.id=lti.course.progress.report.group
+lti.course.progress.report.failure.topic.name={{env}}.lti.course.progress.report.failure
