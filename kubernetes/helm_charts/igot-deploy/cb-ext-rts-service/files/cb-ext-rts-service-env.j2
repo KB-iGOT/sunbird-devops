@@ -55,3 +55,19 @@ rts.auth.admin-key={{ cb_ext_rts_admin_key | default('') }}
 # Testing only: a code with no roster is open to learners, the first PC claim wins
 rts.auth.dev-claim-coordinator={{ cb_ext_rts_dev_claim_coordinator | default('true' if rts_dev_demo else 'false') }}
 rts.auth.allowed-origins=https://{{ domain_name }}
+
+# ---- RTS question-store REST APIs (/rts/v1/question-group ...) ----
+# Common infra: please fill with each environment's existing values
+rtsapi.cassandra.contact-points={{ sunbird_cassandra_db_host }}
+rtsapi.cassandra.local-datacenter=DC1
+rtsapi.cassandra.username={{ cassandra_username }}
+rtsapi.cassandra.password={{ cassandra_password }}
+rtsapi.elasticsearch.base-url={{ elasticsearch_host }}
+rtsapi.elasticsearch.username={{elasticsearch_username}}
+rtsapi.elasticsearch.password={{elasticsearch_password}}
+
+# RTS specific
+rtsapi.cassandra.keyspace=sunbird_courses
+rtsapi.elasticsearch.index=rts_question_group
+rtsapi.content-service.base-url=http://content-service:9000
+rtsapi.images.allowed-domains={{karmayogi_portal_url}}
