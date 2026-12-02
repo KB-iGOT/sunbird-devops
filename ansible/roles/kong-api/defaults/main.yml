@@ -28303,8 +28303,8 @@ kong_apis:
         config.allowed_payload_size: "{{ small_rate_limit_per_hour }}"
 
   - name: ltiContentCiosOnBoardV2
-    uris: "{{ cios_prefix }}/v2/LTI/onboardContent"
-    upstream_url: "{{ cb_pores_service_url }}/cios/v2/LTI/onboardContent"
+    uris: "{{ cios_prefix }}/v2/onboardContent"
+    upstream_url: "{{ cb_pores_service_url }}/cios/v2/onboardContent"
     strip_uri: true
     plugins:
       - name: jwt
