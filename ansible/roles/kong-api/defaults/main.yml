@@ -28353,6 +28353,26 @@ kong_apis:
       - name: request-size-limiting
         config.allowed_payload_size: "{{ small_request_size_limit }}"
 
+  - name: rtsProgramQuestionGroup
+    # one interaction of a program: GET /rts/v1/program/{programId}/question-group/{groupId}?sessionId= (read);
+    # the rest of the path after the prefix is passed on (strip_uri), as for the other id-based routes
+    uris: "{{ rts_service_prefix }}/v1/program"
+    upstream_url: "{{ cb_ext_rts_service_url }}/rts/v1/program"
+    strip_uri: true
+    plugins:
+      - name: jwt
+      - name: cors
+      - "{{ statsd_pulgin }}"
+      - name: acl
+        config.whitelist:
+          - 'contentCreate'
+      - name: rate-limiting
+        config.policy: local
+        config.hour: "{{ medium_rate_limit_per_hour }}"
+        config.limit_by: credential
+      - name: request-size-limiting
+        config.allowed_payload_size: "{{ small_request_size_limit }}"
+
   - name: rtsCreateQuestionGroup
     uris: "{{ rts_service_prefix }}/v1/question-group"
     upstream_url: "{{ cb_ext_rts_service_url }}/rts/v1/question-group"
