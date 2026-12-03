@@ -62,7 +62,7 @@ rtsapi.cassandra.contact-points={{ sunbird_cassandra_db_host }}
 rtsapi.cassandra.local-datacenter=DC1
 rtsapi.cassandra.username={{ cassandra_username }}
 rtsapi.cassandra.password={{ cassandra_password }}
-rtsapi.elasticsearch.base-url={{ elasticsearch_host }}
+rtsapi.elasticsearch.base-url=http://{{ elasticsearch_host }}:{{ elasticsearch_http_port }}
 rtsapi.elasticsearch.username={{elasticsearch_username}}
 rtsapi.elasticsearch.password={{elasticsearch_password}}
 
@@ -72,5 +72,4 @@ rtsapi.elasticsearch.index=rts_question_group
 rtsapi.content-service.base-url=http://content-service:9000
 rtsapi.images.allowed-domains={{karmayogi_portal_url}}
 
-rtsapi.elasticsearch.base-url=http://{{ elasticsearch_host }}:{{ elasticsearch_http_port }}
 
