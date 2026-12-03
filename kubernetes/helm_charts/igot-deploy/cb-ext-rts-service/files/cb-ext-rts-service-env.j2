@@ -46,8 +46,9 @@ sso.realm={{ keycloak_sso_realm }}
 {% set rts_dev_demo = (env | default('')) == 'dev' %}
 # pass: POST /rts/v1/join with the Keycloak token, then /ws?pass=... ; dev: identity in the URL, load-test runs only
 rts.auth.mode={{ cb_ext_rts_auth_mode | default('pass') }}
-# jwt: Keycloak token ; demo: "Bearer demo:<userId>", anyone (testing only)
-rts.auth.identity={{ cb_ext_rts_auth_identity | default('demo' if rts_dev_demo else 'jwt') }}
+# jwt: Keycloak token (all environments: the question-store REST APIs need real tokens);
+# demo: "Bearer demo:<userId>", anyone (testing only; set cb_ext_rts_auth_identity=demo in an inventory to use it)
+rts.auth.identity={{ cb_ext_rts_auth_identity | default('jwt') }}
 rts.auth.jwt.role-claim={{ cb_ext_rts_role_claim | default('realm_access.roles') }}
 rts.auth.jwt.coordinator-roles={{ cb_ext_rts_coordinator_roles | default('PROGRAM_COORDINATOR') }}
 # X-Admin-Key for PUT /admin/sessions/{code} (rosters); empty = endpoint off
@@ -62,7 +63,7 @@ rtsapi.cassandra.contact-points={{ sunbird_cassandra_db_host }}
 rtsapi.cassandra.local-datacenter=DC1
 rtsapi.cassandra.username={{ cassandra_username }}
 rtsapi.cassandra.password={{ cassandra_password }}
-rtsapi.elasticsearch.base-url={{ elasticsearch_host }}
+rtsapi.elasticsearch.base-url=http://{{ elasticsearch_host }}:{{ elasticsearch_http_port }}
 rtsapi.elasticsearch.username={{elasticsearch_username}}
 rtsapi.elasticsearch.password={{elasticsearch_password}}
 
@@ -70,4 +71,4 @@ rtsapi.elasticsearch.password={{elasticsearch_password}}
 rtsapi.cassandra.keyspace=sunbird_courses
 rtsapi.elasticsearch.index=rts_question_group
 rtsapi.content-service.base-url=http://content-service:9000
-rtsapi.images.allowed-domains={{karmayogi_portal_url}}
+rtsapi.images.allowed-domains={{ karmayogi_portal_url }},storage.googleapis.com
