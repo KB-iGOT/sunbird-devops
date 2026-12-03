@@ -28354,7 +28354,8 @@ kong_apis:
         config.allowed_payload_size: "{{ small_request_size_limit }}"
 
   - name: rtsProgramQuestionGroup
-    # one interaction of a program: GET /rts/v1/program/{programId}/question-group/{groupId}?sessionId= (read);
+    # one interaction of a program: /rts/v1/program/{programId}/question-group/{groupId}
+    # GET ?sessionId= (read), PUT (update), DELETE ?sessionId= (delete); all methods, so no method list;
     # the rest of the path after the prefix is passed on (strip_uri), as for the other id-based routes
     uris: "{{ rts_service_prefix }}/v1/program"
     upstream_url: "{{ cb_ext_rts_service_url }}/rts/v1/program"
