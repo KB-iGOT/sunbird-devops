@@ -55,3 +55,6 @@ rts.auth.admin-key={{ cb_ext_rts_admin_key | default('') }}
 # Testing only: a code with no roster is open to learners, the first PC claim wins
 rts.auth.dev-claim-coordinator={{ cb_ext_rts_dev_claim_coordinator | default('true' if rts_dev_demo else 'false') }}
 rts.auth.allowed-origins=https://{{ domain_name }}
+
+rtsapi.elasticsearch.base-url=http://{{ elasticsearch_host }}:{{ elasticsearch_http_port }}
+
