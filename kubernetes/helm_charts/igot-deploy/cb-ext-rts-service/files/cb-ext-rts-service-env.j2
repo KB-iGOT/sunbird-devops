@@ -47,7 +47,7 @@ sso.realm={{ keycloak_sso_realm }}
 # pass: POST /rts/v1/join with the Keycloak token, then /ws?pass=... ; dev: identity in the URL, load-test runs only
 rts.auth.mode={{ cb_ext_rts_auth_mode | default('pass') }}
 # jwt: Keycloak token ; demo: "Bearer demo:<userId>", anyone (testing only)
-rts.auth.identity={{ cb_ext_rts_auth_identity | default('demo' if rts_dev_demo else 'jwt') }}
+rts.auth.identity=jwt
 rts.auth.jwt.role-claim={{ cb_ext_rts_role_claim | default('realm_access.roles') }}
 rts.auth.jwt.coordinator-roles={{ cb_ext_rts_coordinator_roles | default('PROGRAM_COORDINATOR') }}
 # X-Admin-Key for PUT /admin/sessions/{code} (rosters); empty = endpoint off
