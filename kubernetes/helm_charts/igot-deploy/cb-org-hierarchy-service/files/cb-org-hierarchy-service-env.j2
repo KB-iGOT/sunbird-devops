@@ -10,7 +10,6 @@ spring.redis.host={{ kp_redis_ip }}
 spring.redis.port=6379
 spring.redis.client-type=lettuce
 
-spring.kafka.bootstrap.servers={{ kafka_servers_list }}
 spring.datasource.url=jdbc:postgresql://{{ postgresql_host }}:{{ postgresql_port }}/sunbird
 cassandra.config.host={{ sunbird_cassandra_db_host }}
 accesstoken.publickey.basepath={{search_device_basepath | default('/keys/')}}
@@ -49,35 +48,19 @@ sso.realm={{ keycloak_sso_realm }}
 
 logging.level.com.hierarchyhub=INFO
 
-org-hierarchy.elasticsearch.host={{ elasticsearch_host }}
-org-hierarchy.elasticsearch.port={{ elasticsearch_http_port }}
-org-hierarchy.elasticsearch.username={{ elasticsearch_username }}
-org-hierarchy.elasticsearch.password={{ elasticsearch_password }}
-org-hierarchy.elasticsearch.index-alias=org_alias
 org-hierarchy.elasticsearch.scroll-page-size=3000
 org-hierarchy.elasticsearch.scroll-keep-alive-minutes=2
 
 // refer sb-cb-ext-config for cloud fields
-cloud.storage.type.name={{ cloud_service_provider }}
-cloud.storage.key={{ cloud_storage_key }}
-cloud.storage.secret={{ cloud_storage_secret | replace('\n', '\\n')}}
-cloud.storage.endpoint={{ cloud_storage_endpoint }}
 org-hierarchy.bulk.upload.container-name=sb-cb-ext-dev
 org-hierarchy.bulk.upload.object-key-prefix=orghierarchy
 org-hierarchy.bulk.max-rows=2000
 
 spring.kafka.bootstrap.servers={{ kafka_servers_list }}
-org-hierarchy.bulk.upload.kafka.topic={{env}}.org.hierarchy.bulk.upload.event
 org-hierarchy.bulk.upload.kafka.consumer-group={{env}}.org-hierarchy-bulk-upload-group
-org.hierarchy.kafka.topic.edges={{env}}.org-hierarchy-edges
-org.hierarchy.kafka.consumer.group.id={{env}}.org-hierarchy-parentpath-group
-org.hierarchy.kafka.topic.failed.error={{env}}.org-hierarchy-failed-error
 
 org-hierarchy.bulk.upload.master-data.cache-ttl-hours=4
 org-hierarchy.levels.cache-ttl-hours=24
 org-hierarchy.access.roles=STATE_ADMIN,SPV_ADMIN,MDO_LEADER,MDO_ADMIN
 org-hierarchy.ministry-org-types=16
 org-hierarchy.state-org-types=2048
-
-lms-service-host=http://learner-service:9000
-lms-org-update-endpoint=/private/v1/org/update
