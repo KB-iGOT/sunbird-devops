@@ -10,7 +10,6 @@ spring.redis.host={{ kp_redis_ip }}
 spring.redis.port=6379
 spring.redis.client-type=lettuce
 
-spring.kafka.bootstrap.servers={{ kafka_servers_list }}
 spring.datasource.url=jdbc:postgresql://{{ postgresql_host }}:{{ postgresql_port }}/sunbird
 cassandra.config.host={{ sunbird_cassandra_db_host }}
 accesstoken.publickey.basepath={{search_device_basepath | default('/keys/')}}
@@ -36,3 +35,29 @@ org-hierarchy.bulk.upload.kafka.consumer-group=org-hierarchy-bulk-upload-group
 
 lms-service-host=http://learner-service:9000
 lms-org-update-endpoint=/private/v1/org/update
+
+spring.data.redis.host={{ redis_host }}
+spring.data.redis.port={{ redis_port }}
+
+spring.datasource.username={{postgresql_username_sunbird }}
+spring.datasource.password={{ postgresql_password_sunbird }}
+spring.datasource.hikari.maximum-pool-size=20
+
+sso.url=https://{{ domain_name }}/auth/
+sso.realm={{ keycloak_sso_realm }}
+
+logging.level.com.hierarchyhub=INFO
+
+org-hierarchy.elasticsearch.scroll-page-size=3000
+org-hierarchy.elasticsearch.scroll-keep-alive-minutes=2
+
+org-hierarchy.bulk.upload.object-key-prefix=orghierarchy
+org-hierarchy.bulk.max-rows=2000
+
+spring.kafka.bootstrap.servers={{ kafka_servers_list }}
+
+org-hierarchy.bulk.upload.master-data.cache-ttl-hours=4
+org-hierarchy.levels.cache-ttl-hours=24
+org-hierarchy.access.roles=STATE_ADMIN,SPV_ADMIN,MDO_LEADER,MDO_ADMIN
+org-hierarchy.ministry-org-types=16
+org-hierarchy.state-org-types=2048
