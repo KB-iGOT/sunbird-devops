@@ -30,7 +30,7 @@
               - "source"
             sort_by:
               lastUpdatedOn: "desc"
-            limit: 7000
+            limit: 500
       register: api_response
 
     - name: API variable
