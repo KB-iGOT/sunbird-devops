@@ -72,4 +72,12 @@ rtsapi.elasticsearch.index=rts_question_group
 rtsapi.content-service.base-url=http://content-service:9000
 rtsapi.images.allowed-domains={{karmayogi_portal_url}}
 
+# RTSAPI_COORDINATOR_ROLE
+rtsapi.coordination.roles=${RTSAPI_COORDINATOR_ROLES:PROGRAM_COORDINATOR,BP_PROGRAM_TRAINER}
+rtsapi.coordination.cb-ext-base-url=${RTSAPI_CB_EXT_URL:http://sb-cb-ext-service:7001}
+rtsapi.coordination.coordinators-path=/v1/program/{id}/coordinators
+rtsapi.coordination.timeout=3s
+rtsapi.coordination.cache-ttl=5m
+rtsapi.coordination.max-resources-per-batch-session=3
+
 
