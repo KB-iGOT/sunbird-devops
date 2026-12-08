@@ -22,7 +22,7 @@ cloud.storage.type.name={{ cloud_service_provider }}
 cloud.storage.key={{ cloud_storage_key }}
 cloud.storage.secret={{ cloud_storage_secret | replace('\n', '\\n')}}
 cloud.storage.endpoint={{ cloud_storage_endpoint }}
-org-hierarchy.bulk.upload.container-name=orghierarchy
+org-hierarchy.bulk.upload.container-name=sb-cb-ext-{{ env }}
  
 org-hierarchy.elasticsearch.host={{ sb_es_host }}
 org-hierarchy.elasticsearch.port={{ elasticsearch_http_port }}
