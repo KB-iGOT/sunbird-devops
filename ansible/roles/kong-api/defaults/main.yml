@@ -28390,3 +28390,23 @@ kong_apis:
         config.limit_by: credential
       - name: request-size-limiting
         config.allowed_payload_size: "{{ small_request_size_limit }}"
+
+  - name: rtsValidate
+    # LAUNCH / JOIN of a live interaction: POST /rts/v1/batch/session/groups/validate (action in the body);
+    # called by coordinators, trainers and learners, so a learner group, not contentCreate
+    uris: "{{ rts_service_prefix }}/v1/batch"
+    upstream_url: "{{ cb_ext_rts_service_url }}/rts/v1/batch"
+    strip_uri: true
+    plugins:
+      - name: jwt
+      - name: cors
+      - "{{ statsd_pulgin }}"
+      - name: acl
+        config.whitelist:
+          - 'courseAccess'
+      - name: rate-limiting
+        config.policy: local
+        config.hour: "{{ medium_rate_limit_per_hour }}"
+        config.limit_by: credential
+      - name: request-size-limiting
+        config.allowed_payload_size: "{{ small_request_size_limit }}"
