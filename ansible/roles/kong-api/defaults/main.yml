@@ -28392,10 +28392,10 @@ kong_apis:
         config.allowed_payload_size: "{{ small_request_size_limit }}"
 
   - name: rtsValidate
-    # LAUNCH / JOIN of a live interaction: POST /rts/v1/batch/session/groups/validate (action in the body);
+    # LAUNCH / JOIN of a live interaction: POST /rts/v1/live-interaction/connect (action in the body);
     # called by coordinators, trainers and learners, so a learner group, not contentCreate
-    uris: "{{ rts_service_prefix }}/v1/batch"
-    upstream_url: "{{ cb_ext_rts_service_url }}/rts/v1/batch"
+    uris: "{{ rts_service_prefix }}/v1/live-interaction"
+    upstream_url: "{{ cb_ext_rts_service_url }}/rts/v1/live-interaction"
     strip_uri: true
     plugins:
       - name: jwt
