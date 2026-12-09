@@ -2154,7 +2154,7 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
 
-    location ~ ^/apis/proxies/v8/(halloffame|walloffame)/v1/state/mdoleaderboard$ {
+    location ~ ^/apis/proxies/v8/((halloffame|walloffame)/v1/state/mdoleaderboard|walloffame/state/top/learners/[^/]+)/?$ {
       # Include CORS
       include /etc/nginx/cors.conf;
       proxy_hide_header Access-Control-Allow-Origin;
@@ -2187,7 +2187,7 @@ proxyconfig: |-
       proxy_pass http://ui-proxies:3003;
     }
 
-    location ~ ^/api/(halloffame|walloffame)/v1/state/mdoleaderboard$ {
+    location ~ ^/api/(halloffame|walloffame)/(v1/state/mdoleaderboard|state/top/learners/[^/]+)/?$ {
       # Include CORS
       include /etc/nginx/cors.conf;
       proxy_hide_header Access-Control-Allow-Origin;
