@@ -1896,7 +1896,7 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
 
-    location ~ ^/apis/proxies/v8/(halloffame|walloffame)/v1/state/mdoleaderboard$ {
+    location ~ ^/apis/proxies/v8/(halloffame|walloffame)/(v1/state/mdoleaderboard|state/top/learners/[^/]+)/?$ {
       # Enabling caching
       proxy_cache_key "$request_uri|$request_body";
       proxy_cache ratings_cache;
@@ -1923,7 +1923,7 @@ proxyconfig: |-
       proxy_pass http://ui-proxies:3003;
     }
 
-    location ~ ^/api/(halloffame|walloffame)/v1/state/mdoleaderboard$ {
+    location ~ ^/api/(halloffame|walloffame)/(v1/state/mdoleaderboard|state/top/learners/[^/]+)/?$ {
       # Enabling caching
       proxy_cache_key "$request_uri|$request_body";
       proxy_cache ratings_cache;
