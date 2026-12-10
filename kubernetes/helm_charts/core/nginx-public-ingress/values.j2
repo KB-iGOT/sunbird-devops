@@ -50,6 +50,7 @@ repository: {{proxy_repository|default('proxy')}}
 image_tag: {{ image_tag }}
 
 proxyconfig: |-
+{% set csp_policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://api.userway.org https://*." ~ nginx_proxy_server_name ~ "; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*." ~ nginx_proxy_server_name ~ " wss://*." ~ nginx_proxy_server_name ~ " https://api.userway.org; frame-src 'self' https://*.youtube.com https://*.igot-stage.in https://*." ~ nginx_proxy_server_name ~ " https://api.userway.org; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*." ~ nginx_proxy_server_name ~ ";" %}
   {% if proto=='https' %}
   server {
     listen 80;
@@ -171,8 +172,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -208,8 +209,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -232,8 +233,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -256,8 +257,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-static;
@@ -284,8 +285,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -311,8 +312,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -336,8 +337,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -363,8 +364,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -387,8 +388,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -413,8 +414,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-proxies:3003;
@@ -441,8 +442,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -466,8 +467,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-proxies:3003;
@@ -515,8 +516,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -543,8 +544,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -571,8 +572,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -598,8 +599,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -625,8 +626,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -652,8 +653,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -679,8 +680,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -706,8 +707,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -733,8 +734,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -760,8 +761,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -787,8 +788,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -814,8 +815,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -841,8 +842,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -890,8 +891,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -917,8 +918,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -945,8 +946,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -972,8 +973,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -999,8 +1000,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1026,8 +1027,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1053,8 +1054,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1080,8 +1081,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1107,8 +1108,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1134,8 +1135,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1161,8 +1162,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1188,8 +1189,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1215,8 +1216,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1242,8 +1243,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1269,8 +1270,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1296,8 +1297,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1323,8 +1324,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1350,8 +1351,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1377,8 +1378,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1404,8 +1405,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1431,8 +1432,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1458,8 +1459,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1485,8 +1486,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1512,8 +1513,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1539,8 +1540,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1566,8 +1567,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1593,8 +1594,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1620,8 +1621,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1647,8 +1648,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1674,8 +1675,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1701,8 +1702,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1728,8 +1729,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1755,8 +1756,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1782,8 +1783,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1809,8 +1810,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1836,13 +1837,121 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
 
     location ~ /apis/proxies/v8/trending/content/search {
+      # Enabling caching
+      proxy_cache_key "$request_uri|$request_body";
+      proxy_cache ratings_cache;
+      add_header X-Proxy-Cache $upstream_cache_status;
+      add_header X-Proxy-Cache-Date $upstream_http_date;
+      proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+      proxy_cache_methods POST;
+      proxy_cache_revalidate on;
+      proxy_cache_background_update on;
+      proxy_cache_lock on;
+      proxy_cache_valid 200 14400s;
+      # Increasing the proxy buffer size
+      proxy_buffer_size 16k;
+      proxy_busy_buffers_size 16k;
+      rewrite ^/apis/(.*) /$1 break;
+      proxy_set_header Connection "";
+      proxy_set_header Host $host;
+      proxy_set_header X-Scheme $scheme;
+      proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
+      proxy_connect_timeout 5;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
+      proxy_http_version 1.1;
+      proxy_pass http://ui-proxies:3003;
+    }
+
+    location ~ /api/trending/search {
+      # Enabling caching
+      proxy_cache_key "$request_uri|$request_body";
+      proxy_cache ratings_cache;
+      add_header X-Proxy-Cache $upstream_cache_status;
+      add_header X-Proxy-Cache-Date $upstream_http_date;
+      proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+      proxy_cache_methods POST;
+      proxy_cache_revalidate on;
+      proxy_cache_background_update on;
+      proxy_cache_lock on;
+      proxy_cache_valid 200 14400s;
+      # Increasing the proxy buffer size
+      proxy_buffer_size 16k;
+      proxy_busy_buffers_size 16k;
+      rewrite ^/api/(.*) /$1 break;
+      proxy_set_header Connection "";
+      proxy_set_header Host $host;
+      proxy_set_header X-Scheme $scheme;
+      proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
+      proxy_connect_timeout 5;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
+      proxy_http_version 1.1;
+      proxy_pass http://kong;
+    }
+
+    location ~ ^/apis/proxies/v8/(halloffame|walloffame)/v1/state/mdoleaderboard$ {
+      # Enabling caching
+      proxy_cache_key "$request_uri|$request_body";
+      proxy_cache ratings_cache;
+      add_header X-Proxy-Cache $upstream_cache_status;
+      add_header X-Proxy-Cache-Date $upstream_http_date;
+      proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+      proxy_cache_methods POST;
+      proxy_cache_revalidate on;
+      proxy_cache_background_update on;
+      proxy_cache_lock on;
+      proxy_cache_valid 200 14400s;
+      # Increasing the proxy buffer size
+      proxy_buffer_size 16k;
+      proxy_busy_buffers_size 16k;
+      rewrite ^/apis/(.*) /$1 break;
+      proxy_set_header Connection "";
+      proxy_set_header Host $host;
+      proxy_set_header X-Scheme $scheme;
+      proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
+      proxy_connect_timeout 5;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
+      proxy_http_version 1.1;
+      proxy_pass http://ui-proxies:3003;
+    }
+
+    location ~ ^/api/(halloffame|walloffame)/v1/state/mdoleaderboard$ {
+      # Enabling caching
+      proxy_cache_key "$request_uri|$request_body";
+      proxy_cache ratings_cache;
+      add_header X-Proxy-Cache $upstream_cache_status;
+      add_header X-Proxy-Cache-Date $upstream_http_date;
+      proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+      proxy_cache_methods POST;
+      proxy_cache_revalidate on;
+      proxy_cache_background_update on;
+      proxy_cache_lock on;
+      proxy_cache_valid 200 14400s;
+      # Increasing the proxy buffer size
+      proxy_buffer_size 16k;
+      proxy_busy_buffers_size 16k;
+      rewrite ^/api/(.*) /$1 break;
+      proxy_set_header Connection "";
+      proxy_set_header Host $host;
+      proxy_set_header X-Scheme $scheme;
+      proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
+      proxy_connect_timeout 5;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
+      proxy_http_version 1.1;
+      proxy_pass http://kong;
+    }
+
+    location ~ ^/apis/proxies/v8/(halloffame|walloffame)/(v1/state/mdoleaderboard|state/top/learners/[^/]+)/?$ {
       # Enabling caching
       proxy_cache_key "$request_uri|$request_body";
       proxy_cache ratings_cache;
@@ -1869,7 +1978,7 @@ proxyconfig: |-
       proxy_pass http://ui-proxies:3003;
     }
 
-    location ~ /api/trending/search {
+    location ~ ^/api/(halloffame|walloffame)/(v1/state/mdoleaderboard|state/top/learners/[^/]+)/?$ {
       # Enabling caching
       proxy_cache_key "$request_uri|$request_body";
       proxy_cache ratings_cache;
@@ -1917,8 +2026,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -1944,8 +2053,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -1998,8 +2107,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -2025,8 +2134,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -2052,8 +2161,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -2079,8 +2188,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -2106,8 +2215,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -2159,8 +2268,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -2186,8 +2295,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-proxies:3003;
@@ -2200,8 +2309,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -2321,8 +2430,8 @@ proxyconfig: |-
      proxy_set_header X-Real-IP $remote_addr;
      proxy_set_header X-Scheme $scheme;
      proxy_connect_timeout 5;
-     proxy_send_timeout 60;
-     proxy_read_timeout 70;
+     proxy_send_timeout 40;
+     proxy_read_timeout 50;
      proxy_set_header    X-Forwarded-Proto $scheme;
      proxy_set_header Connection "";
      proxy_http_version 1.1;
@@ -2349,8 +2458,8 @@ proxyconfig: |-
      proxy_set_header X-Real-IP $remote_addr;
      proxy_set_header X-Scheme $scheme;
      proxy_connect_timeout 5;
-     proxy_send_timeout 60;
-     proxy_read_timeout 70;
+     proxy_send_timeout 40;
+     proxy_read_timeout 50;
      proxy_set_header    X-Forwarded-Proto $scheme;
      proxy_set_header Connection "";
      proxy_http_version 1.1;
@@ -2364,8 +2473,8 @@ proxyconfig: |-
      proxy_set_header X-Real-IP $remote_addr;
      proxy_set_header X-Scheme $scheme;
      proxy_connect_timeout 5;
-     proxy_send_timeout 60;
-     proxy_read_timeout 70;
+     proxy_send_timeout 40;
+     proxy_read_timeout 50;
      proxy_set_header    X-Forwarded-Proto $scheme;
      proxy_set_header Connection "";
      proxy_http_version 1.1;
@@ -2448,8 +2557,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -2526,8 +2635,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -2556,8 +2665,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -2836,8 +2945,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -3047,8 +3156,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -3142,8 +3251,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   $remote_addr;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -3181,8 +3290,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -3193,10 +3302,12 @@ proxyconfig: |-
       rewrite ^/(.*) /$1 break;
       proxy_set_header Host $host;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
+      add_header Content-Security-Policy "frame-ancestors *;" always;
+      add_header Content-Security-Policy-Report-Only "{{ csp_policy }}" always;
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -3209,8 +3320,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -3227,8 +3338,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
     }
     location /action/data/v3/metrics {
@@ -3241,8 +3352,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
     }
     location  ~ /resourcebundles/v1/read|/learner/data/v1/(role/read|system/settings/get)|/v1/tenant/info  {
       proxy_cache_key $proxy_host$request_uri;
@@ -3279,8 +3390,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -3293,8 +3404,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -3403,8 +3514,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -3440,8 +3551,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -3464,8 +3575,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -3488,8 +3599,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-cbp-igot;
@@ -3516,8 +3627,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -3543,8 +3654,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -3568,8 +3679,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -3592,8 +3703,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -3623,8 +3734,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -3648,8 +3759,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-proxies:3003;
@@ -3861,8 +3972,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -4072,8 +4183,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -4167,8 +4278,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   $remote_addr;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -4206,8 +4317,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -4237,8 +4348,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -4251,8 +4362,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -4268,8 +4379,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
     }
     location /action/data/v3/metrics {
@@ -4282,8 +4393,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
     }
     location  ~ /resourcebundles/v1/read|/learner/data/v1/(role/read|system/settings/get)|/v1/tenant/info  {
       proxy_cache_key $proxy_host$request_uri;
@@ -4320,8 +4431,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -4334,8 +4445,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -4438,8 +4549,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -4475,8 +4586,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -4499,8 +4610,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -4523,8 +4634,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-cbp-igot;
@@ -4551,8 +4662,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -4578,8 +4689,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -4603,8 +4714,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -4627,8 +4738,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -4655,8 +4766,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -4685,8 +4796,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -4710,8 +4821,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-proxies:3003;
@@ -4738,8 +4849,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -4915,8 +5026,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -5149,8 +5260,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   $remote_addr;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -5188,8 +5299,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -5217,11 +5328,12 @@ proxyconfig: |-
       add_header Referrer-Policy 'strict-origin';
       proxy_hide_header X-XSS-Protection;
       add_header Strict-Transport-Security 'max-age=31536000; includeSubDomains; preload';
+      add_header Content-Security-Policy-Report-Only "{{ csp_policy }}" always;
       add_header 'Access-Control-Allow-Headers'  'Access-Control-Allow-Headers, Origin, Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, x-channel-id, x-app-id, Authorization, auth-token, x-user-id';
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -5239,8 +5351,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
     }
     location /action/data/v3/metrics {
@@ -5253,8 +5365,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
     }
     location  ~ /resourcebundles/v1/read|/learner/data/v1/(role/read|system/settings/get)|/v1/tenant/info  {
       proxy_cache_key $proxy_host$request_uri;
@@ -5291,8 +5403,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -5305,8 +5417,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -5403,8 +5515,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -5452,8 +5564,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -5549,8 +5661,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -5574,8 +5686,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -5601,8 +5713,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -5625,8 +5737,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -5654,8 +5766,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -5685,8 +5797,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -5712,8 +5824,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -5737,8 +5849,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -5761,8 +5873,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -5790,8 +5902,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -5817,8 +5929,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -5844,8 +5956,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -5871,8 +5983,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -5898,8 +6010,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -5925,8 +6037,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -5952,8 +6064,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -5979,8 +6091,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -6006,8 +6118,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -6033,8 +6145,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -6060,8 +6172,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -6087,8 +6199,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -6114,8 +6226,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -6141,8 +6253,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -6168,8 +6280,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -6195,8 +6307,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -6222,8 +6334,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -6249,8 +6361,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -6276,8 +6388,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -6303,8 +6415,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -6330,8 +6442,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -6360,8 +6472,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -6387,8 +6499,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-proxies:3003;
@@ -6453,8 +6565,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -6483,8 +6595,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -6650,8 +6762,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -6884,8 +6996,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   $remote_addr;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -6923,8 +7035,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -6941,8 +7053,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
     }
     location /action/data/v3/metrics {
@@ -6955,8 +7067,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
     }
 
     location /api/channel/v1/read {
@@ -6976,8 +7088,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -7086,8 +7198,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -7124,8 +7236,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -7148,8 +7260,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -7176,8 +7288,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7203,8 +7315,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7228,8 +7340,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -7252,8 +7364,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -7281,8 +7393,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -7308,8 +7420,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7335,8 +7447,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7362,8 +7474,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7389,8 +7501,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7416,8 +7528,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7443,8 +7555,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7470,8 +7582,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7497,8 +7609,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7524,8 +7636,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7551,8 +7663,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7578,8 +7690,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7605,8 +7717,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7632,8 +7744,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7659,8 +7771,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7686,8 +7798,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7713,8 +7825,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7740,8 +7852,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7767,8 +7879,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7794,8 +7906,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -7821,8 +7933,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7851,8 +7963,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -7878,8 +7990,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-proxies:3003;
@@ -7944,8 +8056,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -7974,8 +8086,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -8140,8 +8252,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -8374,8 +8486,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   $remote_addr;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -8413,8 +8525,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -8431,8 +8543,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
     }
     location /action/data/v3/metrics {
@@ -8445,8 +8557,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
     }
 
     location /api/channel/v1/read {
@@ -8466,8 +8578,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -8494,8 +8606,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -8586,8 +8698,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -8624,8 +8736,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -8652,8 +8764,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -8679,8 +8791,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -8704,8 +8816,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -8728,8 +8840,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -8757,8 +8869,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -8784,8 +8896,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -8811,8 +8923,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -8838,8 +8950,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -8865,8 +8977,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -8892,8 +9004,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -8919,8 +9031,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -8946,8 +9058,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -8973,8 +9085,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9000,8 +9112,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9027,8 +9139,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9054,8 +9166,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9081,8 +9193,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9108,8 +9220,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9135,8 +9247,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9162,8 +9274,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9189,8 +9301,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9216,8 +9328,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9243,8 +9355,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9273,8 +9385,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -9326,8 +9438,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9387,8 +9499,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -9478,8 +9590,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -9503,8 +9615,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -9530,8 +9642,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -9558,8 +9670,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9585,8 +9697,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9610,8 +9722,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -9634,8 +9746,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -9663,8 +9775,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -9690,8 +9802,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9717,8 +9829,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9744,8 +9856,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9771,8 +9883,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9798,8 +9910,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9825,8 +9937,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9852,8 +9964,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9879,8 +9991,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9906,8 +10018,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9933,8 +10045,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -9960,8 +10072,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -9987,8 +10099,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10014,8 +10126,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10041,8 +10153,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10068,8 +10180,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10095,8 +10207,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10122,8 +10234,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10149,8 +10261,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10176,8 +10288,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10206,8 +10318,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -10259,8 +10371,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10289,8 +10401,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -10453,8 +10565,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -10491,8 +10603,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -10519,8 +10631,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10546,8 +10658,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10571,8 +10683,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -10595,8 +10707,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -10624,8 +10736,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -10651,8 +10763,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10678,8 +10790,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10705,8 +10817,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10732,8 +10844,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10759,8 +10871,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10786,8 +10898,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10813,8 +10925,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10840,8 +10952,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10867,8 +10979,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10894,8 +11006,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -10921,8 +11033,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10948,8 +11060,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -10975,8 +11087,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11002,8 +11114,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11029,8 +11141,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11056,8 +11168,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11083,8 +11195,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11110,8 +11222,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11140,8 +11252,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -11193,8 +11305,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11254,8 +11366,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -11345,8 +11457,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -11370,8 +11482,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -11397,8 +11509,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -11425,8 +11537,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11452,8 +11564,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11477,8 +11589,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -11501,8 +11613,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -11530,8 +11642,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -11557,8 +11669,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11584,8 +11696,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11611,8 +11723,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11638,8 +11750,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11665,8 +11777,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11692,8 +11804,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11719,8 +11831,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11746,8 +11858,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11773,8 +11885,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11800,8 +11912,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11827,8 +11939,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11854,8 +11966,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11881,8 +11993,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11908,8 +12020,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -11935,8 +12047,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11962,8 +12074,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -11989,8 +12101,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -12016,8 +12128,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -12043,8 +12155,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -12073,8 +12185,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -12126,8 +12238,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://ui-proxies:3003;
     }
@@ -12156,8 +12268,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -12323,8 +12435,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -12415,8 +12527,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -12453,8 +12565,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -12481,8 +12593,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -12508,8 +12620,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -12533,8 +12645,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -12557,8 +12669,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -12586,8 +12698,8 @@ proxyconfig: |-
     proxy_set_header X-Scheme $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_connect_timeout 5;
-    proxy_send_timeout 60;
-    proxy_read_timeout 70;
+    proxy_send_timeout 40;
+    proxy_read_timeout 50;
     proxy_http_version 1.1;
     proxy_pass http://kong;
   }
@@ -12613,8 +12725,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -12640,8 +12752,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -12667,8 +12779,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -12694,8 +12806,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -12724,8 +12836,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -12811,8 +12923,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -12902,8 +13014,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -12927,8 +13039,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -12955,8 +13067,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -12983,8 +13095,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -13010,8 +13122,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -13035,8 +13147,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -13059,8 +13171,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -13087,8 +13199,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -13114,8 +13226,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -13141,8 +13253,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -13168,8 +13280,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -13198,8 +13310,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -13254,8 +13366,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -13423,8 +13535,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -13460,8 +13572,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -13484,8 +13596,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -13508,8 +13620,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-cbp-igot;
@@ -13536,8 +13648,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -13563,8 +13675,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -13588,8 +13700,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -13612,8 +13724,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -13643,8 +13755,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -13668,8 +13780,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-proxies:3003;
@@ -13856,8 +13968,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -14067,8 +14179,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -14162,8 +14274,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   $remote_addr;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -14201,8 +14313,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -14232,8 +14344,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -14246,8 +14358,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -14260,8 +14372,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -14278,8 +14390,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
     }
     location /action/data/v3/metrics {
@@ -14292,8 +14404,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
     }
     location  ~ /resourcebundles/v1/read|/learner/data/v1/(role/read|system/settings/get)|/v1/tenant/info  {
       proxy_cache_key $proxy_host$request_uri;
@@ -14330,8 +14442,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -14344,8 +14456,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -14442,8 +14554,8 @@ proxyconfig: |-
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -14479,8 +14591,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -14503,8 +14615,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://keycloak;
   }
@@ -14527,8 +14639,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-cbp-igot;
@@ -14555,8 +14667,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -14582,8 +14694,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_pass http://kong;
     }
@@ -14607,8 +14719,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -14631,8 +14743,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -14662,8 +14774,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -14687,8 +14799,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://ui-proxies:3003;
@@ -14890,8 +15002,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -15101,8 +15213,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -15196,8 +15308,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   $remote_addr;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -15235,8 +15347,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -15266,8 +15378,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -15280,8 +15392,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -15297,8 +15409,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
     }
     location /action/data/v3/metrics {
@@ -15311,8 +15423,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
     }
     location  ~ /resourcebundles/v1/read|/learner/data/v1/(role/read|system/settings/get)|/v1/tenant/info  {
       proxy_cache_key $proxy_host$request_uri;
@@ -15349,8 +15461,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_set_header    X-Forwarded-For   {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -15363,8 +15475,8 @@ proxyconfig: |-
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
@@ -15646,8 +15758,8 @@ keycloakconf: |
       proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_http_version 1.1;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_pass http://kong;
@@ -15672,8 +15784,8 @@ keycloakconf: |
       proxy_set_header X-Real-IP {{ nginx_client_public_ip_header | d('$remote_addr') }};
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
-      proxy_send_timeout 60;
-      proxy_read_timeout 70;
+      proxy_send_timeout 40;
+      proxy_read_timeout 50;
       proxy_set_header    X-Forwarded-Proto $scheme;
       proxy_set_header Connection "";
       proxy_http_version 1.1;
