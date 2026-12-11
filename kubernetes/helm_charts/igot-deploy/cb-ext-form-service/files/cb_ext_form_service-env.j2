@@ -60,8 +60,7 @@ form.submission-allowed-filter-keys=formId,status,createdBy,createdDate,submitte
 form.form-context-hide-creator-fields=AGKPublicSurvey,completionSurvey
 form.max-allowed-filter-list-size=50
 form.validation-url-allowed-keys=assignmentUrl,thumbnailUrl,submitUrl,thumbnail
-form.validation-url-allowed-domains=portal.dev.karmayogibharat.net,portal.qa.karmayogibharat.net,portal.uat.karmayogibharat.net,portal.igotkarmayogi.gov.in
-
+form.validation-url-allowed-domains={{portal_domain_name}}
 sso.realm={{ keycloak_realm_name }}
 sso.url={{ keycloak_domain }}/
 accesstoken.publickey.basepath=/keys/
@@ -88,7 +87,7 @@ peer.survey.notification.read.topic={{env}}.peer.survey.notification.read
 peer.survey.notification.sent.topic={{env}}.peer.survey.notification.sent
 peer.survey.notification.read.group={{env}}.form.service.peer.survey.consumer
 
-form.attachment-allowed-domains=storage.googleapis.com,portal.dev.karmayogibharat.net,portal.qa.karmayogibharat.net,portal.uat.karmayogibharat.net,portal.igotkarmayogi.gov.in
+form.attachment-allowed-domains=storage.googleapis.com,{{portal_domain_name}}
 
 form.elasticsearch.host={{ elasticsearch_host }}
 form.elasticsearch.port={{ elasticsearch_http_port }}
