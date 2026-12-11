@@ -54,7 +54,6 @@ rts.auth.jwt.coordinator-roles={{ cb_ext_rts_coordinator_roles | default('PROGRA
 rts.auth.admin-key={{ cb_ext_rts_admin_key | default('') }}
 # Testing only: a code with no roster is open to learners, the first PC claim wins
 rts.auth.dev-claim-coordinator={{ cb_ext_rts_dev_claim_coordinator | default('true' if rts_dev_demo else 'false') }}
-rts.auth.allowed-origins=https://{{ domain_name }}
 
 # ---- RTS question-store REST APIs (/rts/v1/question-group ...) ----
 # Common infra: please fill with each environment's existing values
