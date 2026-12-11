@@ -82,7 +82,7 @@ rtsapi.coordination.max-resources-per-batch-session=3
 
 # auth access cassandra
 rts.auth.access={{ cb_ext_rts_auth_access | default('cassandra') }}
-rts.auth.join-link=https://{{ domain_name }}/app/toc/{programId}?batchId={batchId}&sessionId={sessionId}&groupId={groupId}&rtsCode={code}
+rts.auth.join-link=https://{{ domain_name }}/app/toc/{programId}?batchId={batchId}&sessionId={sessionId}&rtsQuestionGroupId={rtsQuestionGroupId}&rtsCode={code}
 
 # Keyspace sunbird_courses
 rtsapi.cassandra.enrolment-tables=user_enrolments_v2,user_enrolments
