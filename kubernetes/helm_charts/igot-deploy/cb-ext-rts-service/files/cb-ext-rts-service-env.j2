@@ -87,4 +87,12 @@ rts.auth.join-link=https://{{ domain_name }}/app/toc/{programId}?batchId={batchI
 # Keyspace sunbird_courses
 rtsapi.cassandra.enrolment-tables=user_enrolments_v2,user_enrolments
 
+spring.kafka.bootstrap-servers={{ kafka_servers_list }}
+kafka_urls={{kafka_urls}}
+RTS_KAFKA_ENABLED=true
+RTS_KAFKA_TOPIC={{env}}.rts.response
+rtsapi.response-consumer.group-id=rts-api-persister
+RTSAPI_RESPONSE_CONSUMER_ENABLED=true
 
+RTS_AUTH_MODE=pass
+RTS_AUTH_IDENTITY=jwt
