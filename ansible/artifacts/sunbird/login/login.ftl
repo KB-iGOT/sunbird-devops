@@ -358,13 +358,29 @@ rgb(0,116,182);color: white;">
                 return false;
             }
         }
-        // Enable Login only when email and password are non-empty and the captcha is solved.
-        // A disabled (prepopulated) username field counts as non-empty.
+        // Chrome hides autofilled values from scripts (value reads as "") until the user
+        // interacts with the page, and a click inside the reCAPTCHA iframe does not count.
+        // The field still matches :autofill / :-webkit-autofill, so treat that as filled.
+        function isAutofilled(el) {
+            var selectors = [':autofill', ':-webkit-autofill'];
+            for (var i = 0; i < selectors.length; i++) {
+                try {
+                    if (el.matches(selectors[i])) {
+                        return true;
+                    }
+                } catch (e) {
+                    // Selector not supported by this browser; try the next one.
+                }
+            }
+            return false;
+        }
+        // Enable Login only when email and password are non-empty (or autofilled) and the
+        // captcha is solved. A disabled (prepopulated) username field counts as non-empty.
         function updateLoginButtonState() {
             var username = document.getElementById("username");
             var password = document.getElementById("password");
-            var hasUsername = username.disabled || username.value.trim() !== "";
-            var hasPassword = password.value !== "";
+            var hasUsername = username.disabled || username.value.trim() !== "" || isAutofilled(username);
+            var hasPassword = password.value !== "" || isAutofilled(password);
             document.getElementById("login").disabled = !(hasUsername && hasPassword && isCaptchaSolved());
         }
         window.addEventListener('pageshow', updateLoginButtonState);
