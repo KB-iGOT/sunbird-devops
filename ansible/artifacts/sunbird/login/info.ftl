@@ -5,51 +5,17 @@
     <#import "error.ftl" as layout>
     <#elseif section = "form">
     <div class="custom-wrapper">
-        <div class="custom-grid">
-            <div class="ui raised shadow container segment fullpage-background-image left-box">
-                <div class="ui column height-fix" style="padding:0">
-                    <div class="logo" style="width: 320px; max-width:100%">
-                        <img src="${url.resourcesPath}/img/dopt_logo.png" alt="Logo" style="width: inherit;">
-                    </div>
-                    <div class="img-container" style="width: 320px; max-width:100%">
-                        <div class="slideshow-container">
-
-                            <div class="mySlides fade">
-                                <img src="${url.resourcesPath}/img/Hexagon.png" alt="hexagon image">
-                            </div>
-
-                            <#--  <div class="mySlides fade">
-                                <img alt="Slides" src="${url.resourcesPath}/img/card1.png">
-                            </div>
-
-                            <div class="mySlides fade">
-                                <img alt="Slides" src="${url.resourcesPath}/img/card2.png">
-                            </div>  -->
-                            <div class="mySlides fade">
-                                <img alt="Slides" src="${url.resourcesPath}/img/card3.png">
-                            </div>
-
-                        </div>
-                    </div>
-                    <div class="dots-menu">
-                        <label class="dot">*</label>
-                        <label class="dot">*</label>
-                        <#--  <label class="dot">*</label>  -->
-                    </div>
-                </div>
-                
-            </div>
-            <div class="ui raised shadow container segment fullpage-background-image login-section">
+            <div class="ui raised shadow container segment fullpage-background-image white-bg" >
                 <div class="ui one column grid stackable">
                     <#--  <div class="ui column tablet only computer only"></div>  -->
                     <div class="ui column height-fix">
-                        <div class="max-container mw-100">
+                        <div class="max-container mw-100" style="text-align: center;">
                             <div id="kc-info-message">
                                 <!--<p class="instruction signUpMsg">${message.summary}</p>-->
                                 <#if skipLink??>
                                 <#else>
                                     <#if pageRedirectUri??>
-                                        <p class="signUpMsg">Your password has been updated successfully. You will need to sign in to start using it. You will be redirected to the home page automatically</p>
+                                        <p class="signUpMsg">You have activated your account successfully. You will need to sign in to start using it. You will be redirected to the home page automatically</p>
                                         <p class="signUpMsg"><a id="backToApplication" class="signUpLink" href="${pageRedirectUri}">${msg("backToApplication")}</a></p>
 <script type="text/javascript">
                  window.onload = function() {
@@ -83,7 +49,6 @@
                     </div>
                 </div>
             </div>
-        </div>
     </div>
     <script type="text/javascript">
         var slideIndex = 0;
