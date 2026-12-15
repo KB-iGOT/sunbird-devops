@@ -39,7 +39,12 @@
 </head>
 
 <body class="${properties.kcBodyClass!}">
-    <div id="kc-logo"><a href="${properties.kcLogoLink!'#'}"><div id="kc-logo-wrapper"></div></a></div>
+    <div id="kc-logo">
+        <a href="${properties.kcLogoLink!'#'}">
+            <div id="kc-logo-wrapper">
+                <!-- <img src="${url.resourcesPath}/img/mauritius-KB-logo-new.svg" alt="Mauritius Knowledge Base Logo" /> -->
+            </div>
+        </a></div>
 
     <div id="kc-container" class="${properties.kcContainerClass!}">
         <div id="kc-container-wrapper" class="${properties.kcContainerWrapperClass!}">
@@ -88,7 +93,7 @@
                         if(sessionTenant){
                             var imgSrc = "${url.resourcesPath}/img/tenants/"+sessionTenant+".png";
                         }else{
-                            var imgSrc = "${url.resourcesPath}/img/iGOT_Karmayogi_logo.jpg";
+                            var imgSrc = "${url.resourcesPath}/img/mauritius-KB-logo-new.svg";
                         }
                         var redirect_url = sessionStorage.getItem("redirect_uri");
                         if(redirect_url.indexOf('iiidem-portal') !== -1){
@@ -100,7 +105,7 @@
                             logoImg.setAttribute('class','logo-image');
                             logoImg.setAttribute('alt',sessionTenant);
                             logoImg.src = imgSrc;
-                            logoImg.addEventListener("error", ()=>{ logoImg.onerror=null;logoImg.src='${url.resourcesPath}/img/iGOT_Karmayogi_logo.jpg'});
+                            logoImg.addEventListener("error", ()=>{ logoImg.onerror=null;logoImg.src='${url.resourcesPath}/img/mauritius-KB-logo-new.svg'});
                         }
 
                     </script>

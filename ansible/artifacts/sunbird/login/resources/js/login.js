@@ -8,7 +8,7 @@ window.onload = function () {
 	var isForgetPasswordAllow = getValueFromSession('version');
 	var renderingType = 'queryParams';
 	var redirect_uri = this.sessionStorage.getItem('redirect_uri');
-	if(redirect_uri.indexOf('iiidem-portal') !== -1){
+	if (redirect_uri.indexOf('iiidem-portal') !== -1) {
 		document.getElementsByClassName('logo-image')[0].src = "/auth/resources/7.0.1/login/sunbird/img/iiidem.png";
 	} else {
 		sessionStorage.setItem('rootTenantLogo', "");
@@ -233,15 +233,15 @@ var makeDivUnclickable = function () {
 var formSubmitted = false;
 var disableBtn = function () {
 	console.log("function called")
-	if( formSubmitted == true ) {
+	if (formSubmitted == true) {
 		document.getElementById('login').disabled = true;
-	setTimeout(function () {
-		document.getElementById("login").disabled = false;
-	}, 3000);
-     return false;
-  	}
-  formSubmitted = true;
-  return true;
+		setTimeout(function () {
+			document.getElementById("login").disabled = false;
+		}, 3000);
+		return false;
+	}
+	formSubmitted = true;
+	return true;
 }
 
 var inputBoxFocusIn = function (currentElement) {
@@ -467,23 +467,7 @@ var callZohoForm = function () {
 	var span = document.getElementsByClassName("close")[0];
 
 	btn.onclick = function () {
-		// modal.style.display = "block";
-		let url = ''
-		console.log(window.location.protocol + '//' + window.location.host)
-		let host = window.location.host
-		if ((host).includes('portal.dev.karmayogibharat.net')) {
-			url = window.location.protocol + '//dev.karmayogibharat.net/#/helpcenter'
-		} else if ((host).includes('portal.qa.karmayogibharat.net')) {
-			url = window.location.protocol + '//qa.karmayogibharat.net/#/helpcenter'
-		} else if ((host).includes('portal.uat.karmayogibharat.net')) {
-			url = window.location.protocol + '//uat.karmayogibharat.net/#/helpcenter'
-		} else if ((host).includes('portal.igotkarmayogi.gov.in')) {
-			url = window.location.protocol + '//igotkarmayogi.gov.in/#/helpcenter'
-		} 
-		if (url !== '')  {
-			window.open(url, '_blank')
-		}
-		
+		modal.style.display = "block";
 	}
 
 	span.onclick = function () {
