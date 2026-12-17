@@ -30,9 +30,10 @@ rts.stats.log-interval=10s
 
 management.endpoints.web.exposure.include=health,info,metrics,prometheus
 
-spring.data.redis.host={{cb_ext_rts_redis}}
-spring.data.redis.port={{cb_ext_rts_redis_port}}
-spring.data.redis.password={{ cb_ext_rts_redis_password | default('') }}
+rts.session.redis.host={{cb_ext_rts_redis}}
+rts.session.redis.port={{cb_ext_rts_redis_port}}
+rts.session.redis.password={{ cb_ext_rts_redis_password | default('') }}
+rtsapi.launch.redis-ttl-max=7d
 
 # ---- Keycloak token check on POST /rts/v1/join (same as cb-ext-assessment-service) ----
 # Realm public keys mounted at /keys/<kid> by deploy-igot (core_vault_sunbird_sso_publickey)
