@@ -288,6 +288,14 @@
       set_fact:
         course_program_completion_in_last_24_hrs_count: "{{ redis_course_program_completed_yesterday_out.stdout }}"
 
+    - name: Redis Get Total Learning Hours
+      command: "redis-cli -h {{ redis_host }} -p {{ redis_port }} -n {{ redis_db }} GET {{ dashboard_total_learning_hours_updated_format }}"
+      register: redis_total_learning_hours_out
+
+    - name: Total Learning Hours
+      set_fact:
+        total_learning_hours: "{{ redis_total_learning_hours_out.stdout }}"
+
     - name: Get IST Date
       command: "date '+%Y-%m-%d %H:%M:%S'"
       register: date_ist
