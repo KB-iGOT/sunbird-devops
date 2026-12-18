@@ -50,3 +50,4 @@ redis_key_lp_completed_count: "lp_completed_count"
 redis_key_lp_completed_yesterday_count: "lp_completed_yesterday_count"
 
 redis_key_lp_cornell_course_count: "lp_cornell_course_count"
+dashboard_total_learning_hours_updated_format: "dashboard_total_learning_hours_updated_format"
