@@ -96,3 +96,7 @@ RTSAPI_RESPONSE_CONSUMER_ENABLED=true
 
 RTS_AUTH_MODE=pass
 RTS_AUTH_IDENTITY=jwt
+
+redis.host={{cb_ext_rts_redis}}
+redis.port={{cb_ext_rts_redis_port}}
+redis.password={{ cb_ext_rts_redis_password | default('') }}
