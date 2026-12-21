@@ -78,7 +78,7 @@ rtsapi.coordination.cb-ext-base-url=${RTSAPI_CB_EXT_URL:http://sb-cb-ext-service
 rtsapi.coordination.coordinators-path=/v1/program/{id}/coordinators
 rtsapi.coordination.timeout=3s
 rtsapi.coordination.cache-ttl=5m
-rtsapi.coordination.max-resources-per-batch-session=3
+rtsapi.coordination.max-resources-per-batch-session=10
 
 # auth access cassandra
 rts.auth.access={{ cb_ext_rts_auth_access | default('cassandra') }}
