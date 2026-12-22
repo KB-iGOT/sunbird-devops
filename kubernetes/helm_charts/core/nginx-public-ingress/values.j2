@@ -50,7 +50,8 @@ repository: {{proxy_repository|default('proxy')}}
 image_tag: {{ image_tag }}
 
 proxyconfig: |-
-{% set csp_policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://api.userway.org https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://cdnjs.cloudflare.com/ajax/libs/crypto-js/ https://*." ~ nginx_proxy_server_name ~ "; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://www.google.com/recaptcha/ https://*." ~ nginx_proxy_server_name ~ " wss://*." ~ nginx_proxy_server_name ~ " https://api.userway.org; frame-src 'self' https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ https://learningmanagereu.adobe.com https://*.youtube.com https://*.igot-stage.in https://*." ~ nginx_proxy_server_name ~ " https://api.userway.org; frame-ancestors 'self' https://portal." ~ nginx_proxy_server_name ~ " https://cbp." ~ nginx_proxy_server_name ~ "; object-src 'none'; base-uri 'self'; form-action $csp_form_action;" %}
+{% set csp_policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://api.userway.org https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://cdnjs.cloudflare.com/ajax/libs/crypto-js/ https://js.zohostatic.in https://desk.zoho.in https://*." ~ nginx_proxy_server_name ~ "; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://css.zohostatic.in; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://desk.zoho.in https://www.google.com/recaptcha/ https://*." ~ nginx_proxy_server_name ~ " wss://*." ~ nginx_proxy_server_name ~ " https://api.userway.org; frame-src 'self' https://desk.zoho.in https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ https://learningmanagereu.adobe.com https://*.youtube.com https://*.igot-stage.in https://*." ~ nginx_proxy_server_name ~ " https://api.userway.org; frame-ancestors 'self' https://portal." ~ nginx_proxy_server_name ~ " https://cbp." ~ nginx_proxy_server_name ~ "; object-src 'none'; base-uri 'self'; form-action $csp_form_action;" %}
+{% set csp_frame = "frame-ancestors 'self' https://portal." ~ nginx_proxy_server_name ~ " https://cbp." ~ nginx_proxy_server_name ~ ";" %}
   {% if proto=='https' %}
   server {
     listen 80;
@@ -181,6 +182,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -194,6 +197,8 @@ proxyconfig: |-
     }
 
     location /realms/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/realms/(.*) /realms/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -2298,7 +2303,8 @@ proxyconfig: |-
       proxy_set_header X-Scheme $scheme;
       proxy_hide_header Content-Security-Policy;
       proxy_hide_header X-Content-Security-Policy;
-      add_header Content-Security-Policy "{{ csp_policy }}" always;
+      add_header Content-Security-Policy "{{ csp_frame }}" always;
+      add_header Content-Security-Policy-Report-Only "{{ csp_policy }}" always;
       proxy_connect_timeout 5;
       proxy_send_timeout 40;
       proxy_read_timeout 50;
@@ -2644,6 +2650,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -3623,6 +3631,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -3774,6 +3784,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -4485,7 +4497,8 @@ proxyconfig: |-
       add_header Referrer-Policy 'strict-origin';
       add_header X-XSS-Protection "1; mode=block" always;
       add_header Strict-Transport-Security 'max-age=31536000; includeSubDomains; preload';
-      add_header Content-Security-Policy "{{ csp_policy }}" always;
+      add_header Content-Security-Policy "{{ csp_frame }}" always;
+      add_header Content-Security-Policy-Report-Only "{{ csp_policy }}" always;
       add_header 'Access-Control-Allow-Headers'  'Access-Control-Allow-Headers, Origin, Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, x-channel-id, x-app-id, Authorization, auth-token, x-user-id';
       proxy_set_header X-Scheme $scheme;
       proxy_connect_timeout 5;
@@ -4691,6 +4704,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -4811,6 +4826,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -6220,6 +6237,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -7629,6 +7648,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -8521,6 +8542,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -9497,6 +9520,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -10389,6 +10414,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -11365,6 +11392,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -11852,6 +11881,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -12367,6 +12398,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -12854,6 +12887,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -13446,6 +13481,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -14391,6 +14428,8 @@ proxyconfig: |-
       proxy_pass http://kong;
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
       proxy_set_header Host $host;
@@ -15299,7 +15338,8 @@ nginxconfig: |
           default "'self' https://learningmanagereu.adobe.com https://*.{{ nginx_proxy_server_name }}";
           "~^(/auth)?/realms/[^/]+/(protocol/openid-connect|login-actions)/" "'self' https:";
       }
-      add_header Content-Security-Policy "{{ csp_policy }}" always;
+      add_header Content-Security-Policy "{{ csp_frame }}" always;
+      add_header Content-Security-Policy-Report-Only "{{ csp_policy }}" always;
       #add_header Strict-Transport-Security 'max-age=31536000; includeSubDomains; preload';
       add_header Referrer-Policy "strict-origin";
       add_header Permissions-Policy "geolocation=(),midi=(),sync-xhr=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()";
@@ -15565,6 +15605,8 @@ keycloakconf: |
       return 301 {{proto}}://{{ merge_proxy_server_name }};
     }
     location /auth/ {
+      proxy_hide_header Content-Security-Policy;
+      proxy_hide_header X-Content-Security-Policy;
       set $target {{ keycloak_url }};
       rewrite ^/auth/(.*) /auth/$1 break;
       proxy_set_header X-Request-ID $sb_request_id;
