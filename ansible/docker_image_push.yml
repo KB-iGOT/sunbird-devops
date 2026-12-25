@@ -8,5 +8,6 @@
 
   tasks:
     - name: Push image to registry
-      shell: >
-        docker push "{{ hub_org }}/{{ image_name }}:{{ image_tag }}"
+      shell: docker push "{{ hub_org }}/{{ image_name }}:{{ image_tag }}"
+      tags:
+        - always
