@@ -4,10 +4,14 @@
   become: yes
 
   vars_files:
-    - ["{{inventory_dir}}/secrets.yml"]
+    - ["{{ inventory_dir }}/secrets.yml"]
 
   tasks:
     - name: Push image to registry
-      shell: docker push "{{ hub_org }}/{{ image_name }}:{{ image_tag }}"
+      shell: >
+        docker push "{{ hub_org }}/{{ image_name }}:{{ image_tag }}"
+      become_user: jenkins
+      environment:
+        HOME: /var/lib/jenkins
       tags:
         - always
