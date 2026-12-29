@@ -13424,12 +13424,12 @@ proxyconfig: |-
     }
 
   server {
-    if ($host = devaiportal.{{ nginx_proxy_server_name }}) {
+    if ($host = aiskilling.{{ nginx_proxy_server_name }}) {
         return 301 https://$host$request_uri;
         }
 
       listen       80;
-      server_name  devaiportal.{{ nginx_proxy_server_name }};
+      server_name  aiskilling.{{ nginx_proxy_server_name }};
       return 404;
     }
 
@@ -13439,7 +13439,7 @@ proxyconfig: |-
     ssl_certificate_key   /etc/secrets/site.key;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers "EECDH+ECDSA+AESGCM EECDH+aRSA+AESGCM EECDH+ECDSA+SHA384 EECDH+ECDSA+SHA256 EECDH+aRSA+SHA384 EECDH+aRSA+SHA256 EECDH+aRSA+RC4 EECDH EDH+aRSA HIGH !RC4 !aNULL !eNULL !LOW !3DES !MD5 !EXP !PSK !SRP !DSS";
-    server_name *.devaiportal.{{ nginx_proxy_server_name }} devaiportal.{{ nginx_proxy_server_name }};
+    server_name *.aiskilling.{{ nginx_proxy_server_name }} aiskilling.{{ nginx_proxy_server_name }};
     {#
     custom nginx server config section
     eg:
@@ -13460,13 +13460,13 @@ proxyconfig: |-
     ignore_invalid_headers off;  #pass through headers from Jenkins which are considered invalid by Nginx server.
     resolver {{ kube_dns_ip }} valid=30s;
     location ~* ^/auth/(.*)/impersonation {
-      return 301 {{proto}}://devaiportal.{{ nginx_proxy_server_name }};
+      return 301 {{proto}}://aiskilling.{{ nginx_proxy_server_name }};
     }
     location ~* ^/auth/realms/master {
-      return 301 {{proto}}://devaiportal.{{ nginx_proxy_server_name }};
+      return 301 {{proto}}://aiskilling.{{ nginx_proxy_server_name }};
     }
     location ~* ^/auth/admin/master/console/ {
-      return 301 {{proto}}://devaiportal.{{ nginx_proxy_server_name }};
+      return 301 {{proto}}://aiskilling.{{ nginx_proxy_server_name }};
     }
     location ~* ^/auth/realms/(.+)/token/introspect/ {
           return 301 {{proto}}://$host/api/auth/v1/realms/$1/token/introspect;
@@ -13487,7 +13487,7 @@ proxyconfig: |-
       return 301 {{proto}}://$host/api/auth/v1/realms/$1/clients-registrations/;
     }
     location ~* ^/auth/admin/master/console/ {
-      return 301 {{proto}}://devaiportal.{{ nginx_proxy_server_name }};
+      return 301 {{proto}}://aiskilling.{{ nginx_proxy_server_name }};
     }
     location ~* ^/auth/v1/refresh/token  {
       rewrite ^/auth/(.*) /auth/$1 break;
@@ -13671,12 +13671,12 @@ proxyconfig: |-
     }
 
   server {
-    if ($host = devaiportal-portal.{{ nginx_proxy_server_name }}) {
+    if ($host = aiskilling-portal.{{ nginx_proxy_server_name }}) {
         return 301 https://$host$request_uri;
         }
 
       listen       80;
-      server_name  devaiportal-portal.{{ nginx_proxy_server_name }};
+      server_name  aiskilling-portal.{{ nginx_proxy_server_name }};
       return 404;
     }
    server {
@@ -13685,7 +13685,7 @@ proxyconfig: |-
     ssl_certificate_key   /etc/secrets/site.key;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers "EECDH+ECDSA+AESGCM EECDH+aRSA+AESGCM EECDH+ECDSA+SHA384 EECDH+ECDSA+SHA256 EECDH+aRSA+SHA384 EECDH+aRSA+SHA256 EECDH+aRSA+RC4 EECDH EDH+aRSA HIGH !RC4 !aNULL !eNULL !LOW !3DES !MD5 !EXP !PSK !SRP !DSS";
-    server_name *.devaiportal-portal.{{ nginx_proxy_server_name }} devaiportal-portal.{{ nginx_proxy_server_name }};
+    server_name *.aiskilling-portal.{{ nginx_proxy_server_name }} aiskilling-portal.{{ nginx_proxy_server_name }};
     {#
     custom nginx server config section
     eg:
@@ -13706,13 +13706,13 @@ proxyconfig: |-
     ignore_invalid_headers off;  #pass through headers from Jenkins which are considered invalid by Nginx server.
     resolver {{ kube_dns_ip }} valid=30s;
     location ~* ^/auth/(.*)/impersonation {
-      return 301 {{proto}}://devaiportal-portal.{{ nginx_proxy_server_name }};
+      return 301 {{proto}}://aiskilling-portal.{{ nginx_proxy_server_name }};
     }
     location ~* ^/auth/realms/master {
-      return 301 {{proto}}://devaiportal-portal.{{ nginx_proxy_server_name }};
+      return 301 {{proto}}://aiskilling-portal.{{ nginx_proxy_server_name }};
     }
     location ~* ^/auth/admin/master/console/ {
-      return 301 {{proto}}://devaiportal-portal.{{ nginx_proxy_server_name }};
+      return 301 {{proto}}://aiskilling-portal.{{ nginx_proxy_server_name }};
     }
     location ~* ^/auth/realms/(.+)/token/introspect/ {
           return 301 {{proto}}://$host/api/auth/v1/realms/$1/token/introspect;
@@ -13733,7 +13733,7 @@ proxyconfig: |-
       return 301 {{proto}}://$host/api/auth/v1/realms/$1/clients-registrations/;
     }
     location ~* ^/auth/admin/master/console/ {
-      return 301 {{proto}}://devaiportal-portal.{{ nginx_proxy_server_name }};
+      return 301 {{proto}}://aiskilling-portal.{{ nginx_proxy_server_name }};
     }
     location ~* ^/auth/v1/refresh/token  {
       rewrite ^/auth/(.*) /auth/$1 break;
