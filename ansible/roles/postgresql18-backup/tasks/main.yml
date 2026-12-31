@@ -31,8 +31,8 @@
   become_user: "{{ postgresql_user }}"
 
 - name: Upload backup to GCS
-  include_role:
-    name: artifacts-upload-gcp
+  #include_role:
+  #  name: artifacts-upload-gcp
   vars:
     artifacts_container: "{{ backup_bucket }}/{{ postgresql_backup_folder }}"
     artifact_path: "{{ postgresql_backup_gzip_file_path }}"
