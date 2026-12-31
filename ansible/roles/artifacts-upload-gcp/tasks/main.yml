@@ -20,7 +20,7 @@
 
 - name: Ensure Google Cloud Storage bucket exists
   shell: gsutil mb gs://{{ artifacts_container }} || true
-  environment: "{{ gcp_environment }}"
+ # environment: "{{ gcp_environment }}"
 
 - name: Upload to Google Cloud Storage
   shell: gsutil cp -r {{ artifact_path }} gs://{{ artifacts_container }}/{{ artifact }}
